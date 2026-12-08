@@ -11,4 +11,5 @@ RUN apt-get update \
 && git clone https://github.com/toposoid/toposoid-feature-vectorizer.git \
 && cd toposoid-feature-vectorizer \
 && git fetch origin ${TARGET_BRANCH} \
-&& git checkout ${TARGET_BRANCH}
+&& git checkout ${TARGET_BRANCH} \
+&& mkdir -p /tmp/share
