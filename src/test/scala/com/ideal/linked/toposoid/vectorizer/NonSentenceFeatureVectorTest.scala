@@ -26,13 +26,37 @@ import com.ideal.linked.toposoid.protocol.model.parser.{KnowledgeForParser, Know
 import org.scalatest.{BeforeAndAfter, BeforeAndAfterAll}
 import org.scalatest.flatspec.AnyFlatSpec
 import play.api.libs.json.Json
+import com.ideal.linked.toposoid.protocol.model.redis.KeyValueStoreInfo
+import com.ideal.linked.toposoid.common.security.RsaUtils
 class NonSentenceFeatureVectorTest extends AnyFlatSpec with BeforeAndAfter with BeforeAndAfterAll {
-  val transversalState: TransversalState = TransversalState(userId = "test-user", username = "guest", roleId = 0, csrfToken = "")
+  
+  val apiToken = "hauApeYNdWgUg4Td0mT38d/TKx1hWX2QdbRc2kXPRi7iYIW9X+SmhnmivFuiPsLNOzaeIDPCpopZaMQE8JCkAA=="
+  val transversalStateOnInitialState = TransversalState(userId="ossuser", username="guest", roleId=0, csrfToken = RsaUtils.encrypt("ossuser"+apiToken))
+  val transversalState = TransversalState(userId="ossuser", username="guest", roleId=0, csrfToken = apiToken)
+  val transversalStateStr = Json.toJson(transversalState).toString
+
 
   override def beforeAll(): Unit = {
+    val tokenInfo = KeyValueStoreInfo(identifier = transversalState.userId, key = "TOPOSOID_API_TOKEN", value = "")
+    val responseJson = ToposoidUtils.callComponent(
+      Json.toJson(tokenInfo).toString(),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_HOST"),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_PORT"),
+      "getData",
+      transversalStateOnInitialState)    
     ToposoidUtils.callComponent("{}", conf.getString("TOPOSOID_SENTENCE_VECTORDB_ACCESSOR_HOST"), conf.getString("TOPOSOID_SENTENCE_VECTORDB_ACCESSOR_PORT"), "createSchema", transversalState)
     ToposoidUtils.callComponent("{}", conf.getString("TOPOSOID_IMAGE_VECTORDB_ACCESSOR_HOST"), conf.getString("TOPOSOID_IMAGE_VECTORDB_ACCESSOR_PORT"), "createSchema", transversalState)
     ToposoidUtils.callComponent("{}", conf.getString("TOPOSOID_NON_SENTENCE_VECTORDB_ACCESSOR_HOST"), conf.getString("TOPOSOID_NON_SENTENCE_VECTORDB_ACCESSOR_PORT"), "createSchema", transversalState)
+  }
+
+  override def afterAll(): Unit = {          
+    val tokenInfo = KeyValueStoreInfo(identifier = transversalState.userId, key = "TOPOSOID_API_TOKEN", value = "")
+    val responseJson = ToposoidUtils.callComponent(
+      Json.toJson(tokenInfo).toString(),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_HOST"),
+      conf.getString("TOPOSOID_IN_MEMORY_DB_WEB_PORT"),
+      "removeData",
+      transversalState)
   }
 
   "The list of japanese sentences" should "be properly registered in the weaviate and searchable and deleted." in {
