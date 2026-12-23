@@ -7,13 +7,14 @@ Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project
 [![Unit Test](https://github.com/toposoid/toposoid-feature-vectorizer/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-feature-vectorizer/actions/workflows/action.yml)
 
 ## Requirements
-Scala version 2.13.x,   
+Scala version 3.3.6,   
 Sbt version 1.9.0
 
 The following microservices must be running
 * toposoid/toposoid-common-nlp-japanese-web
 * toposoid/toposoid-common-nlp-english-web
 * toposoid-common-image-recognition-web
+* toposoid/data-accessor-redis-web
 * toposoid/data-accessor-weaviate-web
 * semitechnologies/weaviate
 
