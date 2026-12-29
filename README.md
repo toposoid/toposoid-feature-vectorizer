@@ -4,7 +4,7 @@ The management of transformed vectors uses [Weaviate](https://github.com/weaviat
 This library is mainly used by toposoid developer in Toposoid projects.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 
-[![Unit Test](https://github.com/toposoid/toposoid-feature-vectorizer/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-feature-vectorizer/actions/workflows/action.yml)
+[![.github/workflows/action-main.yml](https://github.com/toposoid/toposoid-feature-vectorizer/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-feature-vectorizer/actions/workflows/action-main.yml)
 
 ## Requirements
 Scala version 3.3.6,   

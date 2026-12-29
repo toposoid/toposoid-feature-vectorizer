@@ -14,9 +14,15 @@ env:
 jobs:
   unit-test_toposoid-feature-vectorizer-amd64:    
     uses: ./.github/workflows/action-check-amd64.yml
+    with:
+      PJ_BRANCH: feature
+      PJ_VERSION: 0.7-SNAPSHOT
     secrets: inherit  
   unit-test_toposoid-feature-vectorizer-arm64:
     uses: ./.github/workflows/action-check-arm64.yml
+    with:
+      PJ_BRANCH: feature
+      PJ_VERSION: 0.7-SNAPSHOT
     secrets: inherit      
   build-preparation:    
     runs-on: ubuntu-24.04
@@ -30,10 +36,16 @@ jobs:
   build-toposoid-scala-lib-amd64:
     needs: build-preparation
     uses: toposoid/toposoid-scala-lib/.github/workflows/action-build-push-amd64.yml@feature
+    with:
+      PJ_BRANCH: feature
+      PJ_VERSION: 0.7-SNAPSHOT
     secrets: inherit  
   build-toposoid-scala-lib-arm64:
     needs: build-preparation
     uses: toposoid/toposoid-scala-lib/.github/workflows/action-build-push-arm64.yml@feature
+    with:
+      PJ_BRANCH: feature
+      PJ_VERSION: 0.7-SNAPSHOT
     secrets: inherit  
   merge-and-push-manifest:    
     runs-on: ubuntu-24.04
